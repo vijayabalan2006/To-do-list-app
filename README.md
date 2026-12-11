@@ -1,4 +1,5 @@
-# To-do-list-app
+# To-do list app
+
 A simple to-do list built with plain HTML, CSS and JavaScript. Tasks are saved in your browser (localStorage).
 
 ## Features

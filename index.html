@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskly – To-do list</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><span class="logo">✓</span> Taskly</div>
+
+      <div class="progress">
+        <div class="ring" id="ring"><span id="pct">0%</span></div>
+        <p id="ring-text">No tasks yet</p>
+      </div>
+
+      <nav id="views" aria-label="Views">
+        <button data-view="all" class="active">All tasks <b id="c-all">0</b></button>
+        <button data-view="today">Due today <b id="c-today">0</b></button>
+        <button data-view="upcoming">Upcoming <b id="c-upcoming">0</b></button>
+        <button data-view="overdue">Overdue <b id="c-overdue">0</b></button>
+        <button data-view="done">Completed <b id="c-done">0</b></button>
+      </nav>
+
+      <h2>Lists</h2>
+      <nav id="cats" aria-label="Lists"></nav>
+
+      <button id="theme" class="ghost" type="button">Switch theme</button>
+    </aside>
+
+    <main>
+      <header class="top">
+        <div>
+          <h1 id="title">All tasks</h1>
+          <p id="today-date" class="muted"></p>
+        </div>
+        <div class="tools">
+          <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+          <select id="sort" aria-label="Sort tasks">
+            <option value="created">Newest first</option>
+            <option value="due">Due date</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
+      </header>
+
+      <form id="add" autocomplete="off">
+        <input id="text" type="text" placeholder="Add a new task…" maxlength="120" required aria-label="Task name">
+        <div class="row">
+          <select id="priority" aria-label="Priority">
+            <option value="1">Low priority</option>
+            <option value="2" selected>Medium priority</option>
+            <option value="3">High priority</option>
+          </select>
+          <input id="due" type="date" aria-label="Due date">
+          <select id="cat" aria-label="List"></select>
+          <button type="submit" class="primary">Add task</button>
+        </div>
+      </form>
+
+      <ul id="list"></ul>
+      <p id="empty" class="empty" hidden></p>
+      <div class="foot"><button id="clear" class="ghost" type="button">Clear completed</button></div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
